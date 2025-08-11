@@ -19,8 +19,9 @@ namespace MemoryAllocator
 
     void* LinearAllocator::Allocate(std::size_t size, std::size_t alignment) noexcept
     {
-        assert(size > 0);
-
+        if(!size > 0)
+            return nullptr;
+        
         const auto newStart = MemoryAlign(mAllocatedSize, alignment);
 
         assert(newStart < mTotalSize); // Prevent buffer overflow
@@ -38,5 +39,10 @@ namespace MemoryAllocator
     void LinearAllocator::Clear()
     {
         mAllocatedSize = 0;
+
+        for(int i = 0; i < mTotalSize; ++i)
+        {
+            mMemory[i] = 0x00000000;
+        }
     }
 }

@@ -9,7 +9,7 @@ namespace MemoryAllocator
     class LinearAllocator
     {
     public:
-        explicit LinearAllocator(std::size_t size);
+        LinearAllocator(std::size_t size);
         ~LinearAllocator();
 
         void* Allocate(std::size_t size, std::size_t alignment) noexcept;
