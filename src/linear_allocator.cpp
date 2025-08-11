@@ -1,0 +1,42 @@
+#include <allocators/linear_allocator.hpp>
+
+#include "mem_utils.hpp"
+
+namespace MemoryAllocator
+{
+    LinearAllocator::LinearAllocator(std::size_t size)
+    {
+        mMemory = (std::uint8_t*)malloc(size);
+        mTotalSize = size;
+        mAllocatedSize = 0;
+    }
+
+    LinearAllocator::~LinearAllocator()
+    {
+        Clear();
+        free(mMemory);
+    }
+
+    void* LinearAllocator::Allocate(std::size_t size, std::size_t alignment) noexcept
+    {
+        assert(size > 0);
+
+        const auto newStart = MemoryAlign(mAllocatedSize, alignment);
+
+        assert(newStart < mTotalSize); // Prevent buffer overflow
+
+        const auto newAllocatedSize = newStart + size;
+
+        if(newAllocatedSize > mTotalSize)
+            return nullptr;
+
+        mAllocatedSize = newAllocatedSize;
+
+        return mMemory + newStart;
+    }
+
+    void LinearAllocator::Clear()
+    {
+        mAllocatedSize = 0;
+    }
+}

@@ -9,7 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Create library from sources
 add_library(${PROJECT_NAME} STATIC
-    src/bump_allocator.cpp
+    src/linear_allocator.cpp
 )
 
 # Include public API
