@@ -11,8 +11,16 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(${PROJECT_NAME} STATIC
     src/linear_allocator.cpp
 )
+add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
 
 # Include public API
 target_include_directories(${PROJECT_NAME} PUBLIC
     ${CMAKE_SOURCE_DIR}/include
 )
+
+# Tests and benchmarks
+option(BUILD_TESTS "Build unit tests and benchmarks" ON)
+
+if(BUILD_TESTS)
+    add_subdirectory(tests)
+endif()
