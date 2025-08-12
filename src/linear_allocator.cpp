@@ -17,7 +17,8 @@ namespace MemoryAllocator
         free(mMemory);
     }
 
-    void* LinearAllocator::Allocate(std::size_t size, std::size_t alignment) noexcept
+    template<typename T>
+    T* LinearAllocator::Allocate(std::size_t size, std::size_t alignment) noexcept
     {
         if(!size > 0)
             return nullptr;
@@ -42,7 +43,7 @@ namespace MemoryAllocator
 
         for(int i = 0; i < mTotalSize; ++i)
         {
-            mMemory[i] = 0x00000000;
+            mMemory[i] = 0xFFFFFFFF;
         }
     }
 }

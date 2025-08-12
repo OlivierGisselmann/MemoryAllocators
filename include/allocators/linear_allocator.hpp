@@ -12,7 +12,9 @@ namespace MemoryAllocator
         LinearAllocator(std::size_t size);
         ~LinearAllocator();
 
-        void* Allocate(std::size_t size, std::size_t alignment) noexcept;
+        // Templated method to avoid casting the return result each time
+        template<typename T>
+        T* Allocate(std::size_t size, std::size_t alignment) noexcept;
 
         void Clear();
 
